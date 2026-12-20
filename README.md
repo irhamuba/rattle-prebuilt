@@ -5,6 +5,20 @@ Research preview. Not maintained and not accepting contributions.
 > [!WARNING]
 > Rattle is not security audited, so it should not be used for deployment or verification of untrusted or malicious code.
 
+> [!NOTE]
+> **Unofficial Prebuilt Binary (Fork):** This fork provides a prebuilt `rattle` compiler binary compiled from unmodified upstream source at [anthropics/rattle](https://github.com/anthropics/rattle) (commit `3237c1496`, **Apache License 2.0** — see [LICENSE](LICENSE) and [NOTICE](NOTICE)).
+>
+> - **Download:** [Releases (`v0.0.0-3237c1496`)](https://github.com/irhamuba/rattle-prebuilt/releases/tag/v0.0.0-3237c1496)
+> - **Requirement:** x86-64 Linux with **AVX2** support
+> - **Verify & place binary:**
+>   ```sh
+>   curl -LO https://github.com/irhamuba/rattle-prebuilt/releases/download/v0.0.0-3237c1496/rattle
+>   curl -LO https://github.com/irhamuba/rattle-prebuilt/releases/download/v0.0.0-3237c1496/SHA256SUMS.txt
+>   grep ' rattle$' SHA256SUMS.txt | sha256sum -c -
+>   chmod +x rattle
+>   ```
+>   To use it with the repo layout, move it to `rattle/build/rattle`.
+
 Rattle is a Rust-like, dependently-typed language with the following goals:
 
 - **Correctness**: Rattle enables end-to-end verification of general-purpose programs, all the way down to their executable's bytes running on the target processor. It includes memory safety by default but scales up to functional correctness proofs of large systems, and it clearly states its assumptions on its environment.
